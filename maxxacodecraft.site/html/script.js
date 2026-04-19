@@ -55,3 +55,38 @@ paypal.Buttons({
     }
 }).render('#paypal-button-container');
 
+async function handleFreeDownload() {
+    const email = document.getElementById('user-email').value;
+    const statusArea = document.getElementById('status');
+    const freeTrack = "free_track.mp3"; // The name of your free file
+
+    if (!email || !email.includes('@')) {
+        alert("Please enter a valid email address.");
+        return;
+    }
+
+    statusArea.innerText = "Preparing your download...";
+
+    try {
+        const response = await fetch('/api/free-download', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: email, songFile: freeTrack })
+        });
+
+        if (!response.ok) throw new Error("Download failed.");
+
+        const blob = await response.blob();
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = freeTrack;
+        a.click();
+        
+        statusArea.innerText = "Thanks for joining! Check your downloads.";
+    } catch (err) {
+        statusArea.style.color = "red";
+        statusArea.innerText = "Something went wrong.";
+    }
+}
+
