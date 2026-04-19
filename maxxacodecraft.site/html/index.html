@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maxxa Code Craft | Music</title>
+    <script src="https://www.paypal.com/sdk/js?client-id=AXzsLRX1yQ_6og76NHPmK-CqlpH5YIcitWYz3jFR9afGP1G2406aZ0v2jTPBDmzo7ohvVLEUdvYt1qMG&currency=USD"></script>
+    
+    <style>
+        :root {
+            --primary: #00d4ff;
+            --bg: #0a0a0a;
+            --card-bg: #161616;
+            --text: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            padding: 60px 20px;
+            text-align: center;
+            width: 100%;
+            background: linear-gradient(to bottom, #111, var(--bg));
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            letter-spacing: -1px;
+            margin: 0;
+            color: var(--primary);
+        }
+
+        .subtitle {
+            opacity: 0.6;
+            margin-top: 10px;
+            font-weight: 300;
+        }
+
+        .main-content {
+            width: 90%;
+            max-width: 800px;
+            padding: 40px 0;
+        }
+
+        .track-list {
+            display: grid;
+            gap: 20px;
+        }
+
+        .track-card {
+            background: var(--card-bg);
+            border: 1px solid #222;
+            border-radius: 12px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            transition: transform 0.2s;
+        }
+
+        .track-card:hover {
+            border-color: var(--primary);
+        }
+
+        .track-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .track-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .track-price {
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        audio {
+            width: 100%;
+            height: 40px;
+            filter: invert(100%) hue-rotate(180deg) brightness(1.5);
+        }
+
+        #paypal-button-container {
+            margin-top: 10px;
+        }
+
+        #status {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            text-align: center;
+            color: var(--primary);
+        }
+
+        footer {
+            margin-top: auto;
+            padding: 40px;
+            opacity: 0.3;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>MAXXA CODE CRAFT</h1>
+    <div class="subtitle">Digital Audio Archives & Experiments</div>
+</header>
+
+<div class="main-content">
+    <div class="track-list">
+        <div class="track-card">
+            <div class="track-info">
+                <span class="track-title">Digital Alchemy</span>
+                <span class="track-price">$1.00 USD</span>
+            </div>
+            
+            <p style="font-size: 0.9rem; opacity: 0.7; margin: 0;">High-fidelity master file (.wav / .mp3)</p>
+            
+            <audio controls>
+                <source src="previews/track1_preview.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+
+            <div id="paypal-button-container"></div>
+        </div>
+    </div>
+
+    <div id="status"></div>
+</div>
+
+<footer>
+    &copy; 2026 Maxxa Code Craft. All rights reserved.
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+
